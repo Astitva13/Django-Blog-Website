@@ -1,0 +1,50 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+  {% if keyword %}
+    <h3 class="mb-3">
+      Search results for “{{ keyword }}”
+    </h3>
+  {% else %}
+    <h3 class="mb-3">
+      Search results
+    </h3>
+  {% endif %}
+
+  <hr>
+
+  {% if posts %}
+    {% for post in posts %}
+      <div class="mb-4">
+
+        <h4>
+          <a href="{% url 'blogs' post.slug %}">
+            {{ post.title }}
+          </a>
+        </h4>
+
+        <small class="text-muted">
+          {{ post.created_at|timesince }} ago · {{ post.author }}
+        </small>
+
+        <p class="mt-2">
+          {{ post.short_description|truncatewords:25 }}
+        </p>
+
+        <a href="{% url 'blogs' post.slug %}" class="btn btn-sm btn-outline-primary">
+          Read more
+        </a>
+
+      </div>
+      <hr>
+    {% endfor %}
+  {% else %}
+    <p class="text-muted">
+      No results found.
+    </p>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,179 @@
+/* stylelint-disable selector-list-comma-newline-after */
+
+/* =====================
+   GLOBAL TYPOGRAPHY
+===================== */
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: rgb(229, 240, 240);
+  color: #212529;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+}
+
+/* =====================
+   HEADER
+===================== */
+
+.blog-header {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.blog-header-logo {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 2.25rem;
+  color: #000;
+}
+
+.blog-header-logo:hover {
+  text-decoration: none;
+  color: #000;
+}
+
+/* =====================
+   HERO / DISPLAY TEXT
+===================== */
+
+.display-4 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .display-4 {
+    font-size: 3rem;
+  }
+}
+
+/* =====================
+   UTILITIES
+===================== */
+
+.flex-auto {
+  flex: 0 0 auto;
+}
+
+.h-250 {
+  height: 250px;
+}
+
+@media (min-width: 768px) {
+  .h-md-250 {
+    height: 250px;
+  }
+}
+
+/* =====================
+   BLOG LIST & POSTS
+===================== */
+
+.blog-post {
+  margin-bottom: 4rem;
+}
+
+.blog-post-title {
+  font-size: 2.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.blog-post-meta {
+  margin-bottom: 1.25rem;
+  color: #727272;
+  font-size: 0.9rem;
+}
+
+/* =====================
+   BLOG DETAIL CONTENT
+===================== */
+
+.blog-content {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.blog-content p {
+  margin-bottom: 1.25rem;
+}
+
+.blog-content h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+.blog-content h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+}
+
+.blog-content ul,
+.blog-content ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.blog-content li {
+  margin-bottom: 0.5rem;
+}
+
+/* =====================
+   CODE BLOCKS (Tech Blogs)
+===================== */
+
+.blog-content pre {
+  background-color: #f6f8fa;
+  padding: 1rem;
+  border-radius: 5px;
+  overflow-x: auto;
+  font-size: 0.9rem;
+}
+
+.blog-content code {
+  background-color: #f6f8fa;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+/* =====================
+   COMMENTS
+===================== */
+
+.comment-box {
+  border: 1px solid #e5e5e5;
+  border-radius: 5px;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.comment-box small {
+  color: #6c757d;
+}
+
+/* =====================
+   PAGINATION
+===================== */
+
+.blog-pagination {
+  margin-bottom: 4rem;
+}
+
+/* =====================
+   FOOTER
+===================== */
+
+.blog-footer {
+  padding: 2.5rem 0;
+  color: #727272;
+  text-align: center;
+  background-color: #f9f9f9;
+  border-top: 0.05rem solid #e5e5e5;
+}
+
+.blog-footer p:last-child {
+  margin-bottom: 0;
+}

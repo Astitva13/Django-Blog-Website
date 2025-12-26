@@ -1,0 +1,87 @@
+{% extends '../base/base.html' %}
+
+{% block content %}
+
+<div class="row">
+    <!-- Left Sidebar -->
+        {% include './leftsidebar.html' %}
+
+    <!-- Main Content -->
+    <div class="col-md-9">
+
+        <!--  BUTTON (correct position) -->
+        <div class="d-flex justify-content-end mb-2">
+            <a href="{% url 'add' %}" class="btn btn-sm btn-secondary px-3">
+                Add New Category
+            </a>
+        </div>
+
+        <!--  TABLE CARD -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0 fw-bold">Categories</h4>
+            </div>
+
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="border-bottom">
+                            <tr class="text-muted">
+                                <th>#</th>
+                                <th>Category Name</th>
+                                <th>Created At</th>
+                                <th>Updated At</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for category in categories %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+
+                                <td class="fw-semibold">
+                                    {{ category.category_name }}
+                                </td>
+
+                                <td>
+                                    {{ category.created_at|date:"M d, Y, h:i a" }}
+                                </td>
+
+                                <td>
+                                    {{ category.updated_at|date:"M d, Y, h:i a" }}
+                                </td>
+
+                                <td class="text-center">
+                                    <!-- Edit -->
+                                    <a href="{% url 'edit_categories' category.id %}"
+                                       class="text-success me-2"
+                                       title="Edit">
+                                        <i class="fas fa-pen"></i>
+                                    </a>
+
+                                    <!-- Delete -->
+                                    <a href="{% url 'delete_category' category.id %}"
+                                       class="text-danger"
+                                       title="Delete"
+                                       onclick="return confirm('Are you sure?');">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">
+                                    No categories found
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

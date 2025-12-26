@@ -1,0 +1,54 @@
+{% extends '../base/base.html' %}
+
+{% block content %}
+<div class="row">
+    <!-- Left Sidebar -->
+    {% include './leftsidebar.html' %}
+
+    <!-- Main Content -->
+    <div class="col-md-9">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0 fw-bold">Add Categories</h4>
+            </div>
+
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Category name<span class="text-danger">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            name="title"
+                            class="form-control"
+                            placeholder="Enter category name"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-warning">
+                        Submit
+                    </button>
+
+                    <!--Duplication Alert-->
+                    {% if messages %}
+                        <div class="mt-2">
+                            {% for message in messages %}
+                                <small class="
+                                    {% if message.tags == 'success' %}text-success{% endif %}
+                                    {% if message.tags == 'error' %}text-danger{% endif %}
+                                    {% if message.tags == 'warning' %}text-danger{% endif %}">
+                                    {{ message }}
+                                </small>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
